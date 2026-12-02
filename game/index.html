@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goldleaf Hollow — 4 seasons, 8 crops, bees &amp; chickens, market days</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #2b3a2e;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh;
+  }
+  #wrap {
+    width: min(1280px, 100vw);
+    aspect-ratio: 1280 / 800;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%; height: 100%;
+    image-rendering: auto;
+    cursor: pointer;
+    background: #aee3ff;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="800"></canvas></div>
+<script type="module" src="./src/main.js"></script>
+<script type="module">
+  import { applyShot } from './src/shots.js';
+  const params = new URLSearchParams(location.search);
+  const shot = params.get('shot');
+  if (shot) {
+    // main.js sets window.__state synchronously on load; apply after a tick
+    // so the preset lands on the live state before the first frame.
+    requestAnimationFrame(() => {
+      applyShot(shot);
+      window.__renderOnce(0.6);
+    });
+  }
+</script>
+</body>
+</html>
